@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YT Turbo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 280px;
+      background: #080809;
+      color: #fff;
+      font-family: 'DM Mono', 'Courier New', monospace;
+      overflow: hidden;
+    }
+
+    .header {
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      background: rgba(180,255,80,0.1);
+      border: 1px solid rgba(180,255,80,0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .brand h1 {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #b4ff50;
+    }
+
+    .brand p {
+      font-size: 10px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 2px;
+    }
+
+    .body { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+
+    .speed-display {
+      text-align: center;
+      padding: 14px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+    }
+
+    .speed-display .label {
+      font-size: 9px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 4px;
+    }
+
+    .speed-display .value {
+      font-size: 40px;
+      font-weight: 500;
+      color: #b4ff50;
+      line-height: 1;
+    }
+
+    .speed-display .value span { font-size: 18px; color: rgba(255,255,255,0.3); }
+
+    .controls { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    .preset-btn {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      color: rgba(255,255,255,0.55);
+      font-size: 11px;
+      font-family: inherit;
+      padding: 9px 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: rgba(180,255,80,0.1);
+      border-color: rgba(180,255,80,0.4);
+      color: #b4ff50;
+    }
+
+    .slider-section { display: flex; flex-direction: column; gap: 8px; }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nudge-btn {
+      width: 28px; height: 28px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .nudge-btn:hover {
+      background: rgba(180,255,80,0.1);
+      border-color: rgba(180,255,80,0.4);
+      color: #b4ff50;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 99px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: #b4ff50;
+      box-shadow: 0 0 0 3px rgba(180,255,80,0.2);
+      cursor: pointer;
+    }
+
+    .footer {
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reset-btn {
+      background: none;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      color: rgba(255,255,255,0.4);
+      font-size: 10px;
+      font-family: inherit;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .reset-btn:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+
+    .shortcuts { font-size: 9px; color: rgba(255,255,255,0.2); letter-spacing: 0.3px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">⚡</div>
+    <div class="brand">
+      <h1>YT TURBO</h1>
+      <p>Speed Controller</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="speed-display">
+      <div class="label">CURRENT SPEED</div>
+      <div class="value" id="popup-speed">1<span>x</span></div>
+    </div>
+
+    <div class="controls" id="popup-presets">
+      <button class="preset-btn" data-speed="0.5">0.5x</button>
+      <button class="preset-btn" data-speed="1">1x</button>
+      <button class="preset-btn" data-speed="1.5">1.5x</button>
+      <button class="preset-btn" data-speed="2">2x</button>
+      <button class="preset-btn" data-speed="3">3x</button>
+      <button class="preset-btn" data-speed="4">4x</button>
+      <button class="preset-btn" data-speed="8">8x</button>
+      <button class="preset-btn" data-speed="16">16x</button>
+    </div>
+
+    <div class="slider-section">
+      <div class="slider-row">
+        <button class="nudge-btn" id="popup-down">‹</button>
+        <input type="range" id="popup-slider" min="0.25" max="16" step="0.05" value="1">
+        <button class="nudge-btn" id="popup-up">›</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button class="reset-btn" id="popup-reset">Reset 1×</button>
+    <span class="shortcuts">[ slower · ] faster · \ reset</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

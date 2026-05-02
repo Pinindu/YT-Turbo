@@ -1,0 +1,300 @@
+/* YT Turbo — Content Widget Styles */
+
+#yt-turbo-widget {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  z-index: 2147483647;
+  font-family: 'DM Mono', 'Fira Code', 'Courier New', monospace;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+/* ── Pill ───────────────────────────────────────────────────── */
+
+.ytturbo-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(10, 10, 10, 0.92);
+  border: 1px solid rgba(180, 255, 80, 0.3);
+  backdrop-filter: blur(12px);
+  border-radius: 50px;
+  padding: 8px 14px 8px 10px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 0 0 rgba(180, 255, 80, 0);
+}
+
+.ytturbo-pill:hover {
+  border-color: rgba(180, 255, 80, 0.7);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 16px rgba(180, 255, 80, 0.15);
+  transform: scale(1.04);
+}
+
+.ytturbo-icon {
+  font-size: 13px;
+  line-height: 1;
+  animation: ytturbo-pulse 2s ease-in-out infinite;
+}
+
+@keyframes ytturbo-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.ytturbo-display {
+  font-size: 13px;
+  font-weight: 700;
+  color: #b4ff50;
+  letter-spacing: 0.5px;
+  min-width: 28px;
+  text-align: center;
+}
+
+/* Speed-based accent colors */
+#yt-turbo-widget[data-speed="fast"] .ytturbo-pill {
+  border-color: rgba(255, 80, 120, 0.4);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 12px rgba(255, 80, 120, 0.1);
+}
+#yt-turbo-widget[data-speed="fast"] .ytturbo-display {
+  color: #ff5078;
+}
+#yt-turbo-widget[data-speed="slow"] .ytturbo-pill {
+  border-color: rgba(80, 180, 255, 0.4);
+}
+#yt-turbo-widget[data-speed="slow"] .ytturbo-display {
+  color: #50b4ff;
+}
+
+/* ── Panel ──────────────────────────────────────────────────── */
+
+.ytturbo-panel {
+  background: rgba(8, 8, 10, 0.96);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 18px;
+  width: 260px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  transform-origin: bottom right;
+  animation: ytturbo-none 0s;
+}
+
+.ytturbo-panel.visible {
+  display: flex;
+  animation: ytturbo-open 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes ytturbo-open {
+  from { opacity: 0; transform: scale(0.9) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+
+.ytturbo-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.ytturbo-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #b4ff50;
+}
+
+.ytturbo-subtitle {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.5px;
+}
+
+/* ── Speed Hero ──────────────────────────────────────────────── */
+
+.ytturbo-speed-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ytturbo-nudge {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.ytturbo-nudge:hover {
+  background: rgba(180, 255, 80, 0.12);
+  border-color: rgba(180, 255, 80, 0.4);
+  color: #b4ff50;
+  transform: scale(1.08);
+}
+
+.ytturbo-nudge:active {
+  transform: scale(0.95);
+}
+
+.ytturbo-speed-display {
+  font-size: 38px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -1px;
+  line-height: 1;
+  text-align: center;
+  flex: 1;
+  transition: color 0.2s ease;
+}
+
+.ytturbo-unit {
+  font-size: 18px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 400;
+}
+
+/* ── Slider ──────────────────────────────────────────────────── */
+
+.ytturbo-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ytturbo-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.ytturbo-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #b4ff50;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(180, 255, 80, 0.2), 0 2px 8px rgba(0,0,0,0.5);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.ytturbo-slider::-webkit-slider-thumb:hover {
+  box-shadow: 0 0 0 6px rgba(180, 255, 80, 0.2), 0 2px 8px rgba(0,0,0,0.5);
+  transform: scale(1.15);
+}
+
+.ytturbo-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #b4ff50;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 0 3px rgba(180, 255, 80, 0.2);
+}
+
+.ytturbo-slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.3px;
+  padding: 0 2px;
+}
+
+/* ── Presets ─────────────────────────────────────────────────── */
+
+.ytturbo-presets {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.ytturbo-preset {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 7px 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  letter-spacing: 0.3px;
+}
+
+.ytturbo-preset:hover {
+  background: rgba(180, 255, 80, 0.08);
+  border-color: rgba(180, 255, 80, 0.3);
+  color: #b4ff50;
+}
+
+.ytturbo-preset.active {
+  background: rgba(180, 255, 80, 0.12);
+  border-color: #b4ff50;
+  color: #b4ff50;
+  box-shadow: 0 0 8px rgba(180, 255, 80, 0.15);
+}
+
+/* ── Footer ──────────────────────────────────────────────────── */
+
+.ytturbo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.ytturbo-reset {
+  background: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  color: rgba(255,255,255,0.5);
+  font-size: 10px;
+  font-family: inherit;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  letter-spacing: 0.3px;
+}
+
+.ytturbo-reset:hover {
+  border-color: rgba(255,255,255,0.3);
+  color: #fff;
+}
+
+.ytturbo-hint {
+  font-size: 9px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 0.3px;
+}
